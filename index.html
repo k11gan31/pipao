@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДОСЬЕ // КОРШУН — Илья Андреевич Кораблев</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <!-- HEADER / HERO -->
+  <header class="hero" id="top">
+    <div class="hero-bg" style="background-image:url('hero-bg.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="classification">
+        <span class="cls-tag">BSAA // BLUE UMBRELLA</span>
+        <span class="cls-tag red">CLASSIFIED</span>
+        <span class="cls-tag">ДОСЬЕ № 17-КР</span>
+      </div>
+      <h1 class="callsign">КОРШУН</h1>
+      <p class="full-name">Илья Андреевич Кораблев</p>
+      <div class="hero-meta">
+        <span>15.03.1988</span>
+        <span>•</span>
+        <span>Сергиев Посад</span>
+        <span>•</span>
+        <span>Снайпер-наблюдатель</span>
+        <span>•</span>
+        <span>«Синяя Роза»</span>
+      </div>
+      <button class="btn-dossier" id="openDossier" type="button" onclick="window.__openDossier&&window.__openDossier(event)">ОТКРЫТЬ ДОСЬЕ</button>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="ilya-svd.png" alt="Илья Кораблев с СВД" class="hero-photo" />
+      <div class="photo-scan"></div>
+      <div class="photo-label">СВД • глушитель • 2010-е</div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="side-nav" id="sideNav">
+    <a href="#top" data-section="top">00</a>
+    <a href="#profile" data-section="profile">01</a>
+    <a href="#awards" data-section="awards">02</a>
+    <a href="#childhood" data-section="childhood">03</a>
+    <a href="#service" data-section="service">04</a>
+    <a href="#georgia" data-section="georgia">05</a>
+    <a href="#dagestan" data-section="dagestan">06</a>
+    <a href="#return" data-section="return">07</a>
+    <a href="#bsaa" data-section="bsaa">08</a>
+    <a href="#diary" data-section="diary">09</a>
+  </nav>
+
+  <main id="dossier" class="dossier hidden">
+    <!-- PROFILE STRIP -->
+    <section class="profile-strip" id="profile">
+      <div class="profile-grid">
+        <div class="profile-item">
+          <span class="label">ФИО</span>
+          <span class="value">Илья Андреевич Кораблев</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Пол / Рост</span>
+          <span class="value">Мужской / 185 см</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Дата рождения</span>
+          <span class="value">15 марта 1988</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Образование</span>
+          <span class="value">РВВДКУ им. генерала армии В.Ф. Маргелова</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Должность</span>
+          <span class="value">Снайпер-наблюдатель</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Английский</span>
+          <span class="value">Свободный (училище + служба)</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Позывной</span>
+          <span class="value highlight">«Коршун»</span>
+        </div>
+        <div class="profile-item">
+          <span class="label">Подразделение</span>
+          <span class="value">3-я ОГБрСпН ГРУ → «Синяя Роза» BSAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="section awards-section" id="awards">
+      <div class="section-header">
+        <span class="sec-num">02</span>
+        <h2>НАГРАДЫ</h2>
+        <div class="sec-line"></div>
+      </div>
+      <p class="section-intro">Две государственные награды. Каждая — цена крови и выбора, который нельзя отменить. Нажми на орден, чтобы перевернуть и прочитать историю.</p>
+
+      <div class="awards-grid">
+        <div class="award-card" data-award="courage">
+          <div class="award-inner">
+            <div class="award-front">
+              <img src="orden-muzhestva.png" alt="Орден Мужества" />
+              <div class="award-name">ОРДЕН МУЖЕСТВА</div>
+              <div class="award-hint">нажми, чтобы открыть</div>
+            </div>
+            <div class="award-back">
+              <div class="back-content">
+                <h3>Орден Мужества</h3>
+                <p class="award-desc">Государственная награда Российской Федерации (учреждена 2 марта 1994 года). Отмечает самоотверженность, отвагу и решительные действия с риском для жизни.</p>
+                <div class="story-block">
+                  <span class="story-label">История Коршуна</span>
+                  <p>Первая настоящая кровь. Кавказ, 2006. Группа попала в засаду. Радист и подрывник уже лежали. Илья пополз сто метров по открытой местности под огнём, вышел на фланг и двумя выстрелами снял пулемётное гнездо. Из восьми человек вернулось пятеро. Байкал сказал: «Ты сегодня шестерых вытащил».</p>
+                </div>
+                <div class="re-ref">
+                  <span>BSAA NOTE</span>
+                  <p>В симуляциях Biohazard тот же рефлекс остался: прикрывать своих любой ценой. Даже когда цель — уже не человек.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="award-card" data-award="otvaga">
+          <div class="award-inner">
+            <div class="award-front">
+              <img src="medal-otvaga.png" alt="Медаль За отвагу" />
+              <div class="award-name">МЕДАЛЬ «ЗА ОТВАГУ»</div>
+              <div class="award-hint">нажми, чтобы открыть</div>
+            </div>
+            <div class="award-back">
+              <div class="back-content">
+                <h3>Медаль «За отвагу»</h3>
+                <p class="award-desc">Государственная награда Российской Федерации. Вручается за личное мужество и отвагу в боях, при защите границы или спасении людей с риском для жизни.</p>
+                <div class="story-block">
+                  <span class="story-label">История Коршуна</span>
+                  <p>Цхинвал, август 2008. Илья работал с чердака пятиэтажки, прикрывая отход мирных жителей. Считал потом — семнадцать целей. Вечером его накрыло. Байкал протянул флягу: «Сегодня пей. Это приказ».</p>
+                </div>
+                <div class="re-ref">
+                  <span>BSAA NOTE</span>
+                  <p>В протоколах Blue Umbrella это называется «первый контакт с массовой потерей гражданских». У Коршуна этот опыт уже был — задолго до B.O.W.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHILDHOOD -->
+    <section class="section bio-section" id="childhood">
+      <div class="section-header">
+        <span class="sec-num">03</span>
+        <h2>ДЕТСТВО</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="bio-text">
+        <p>Илья родился 15 марта 1988 года в городе Сергиев Посад Московской области — одном из главных духовных центров России. Город жил своей особенной жизнью: с одной стороны — величественные соборы Троице-Сергиевой лавры, паломники со всей страны, колокольные звоны, с другой — обычная советская, а потом и российская провинциальная реальность.</p>
+        <p>Семья Кораблевых жила в старом двухэтажном доме неподалеку от Лавры. Отец, Андрей Иванович, работал иконописцем в реставрационной мастерской при монастыре. Мать, Анна Сергеевна, работала экскурсоводом в Лавре.</p>
+        <p>Жили небогато, но дружно. В 90-е стало совсем тяжело. Илья рано научился помогать по хозяйству: колол дрова, носил воду из колонки, топил печь.</p>
+        <p class="highlight-line">Именно здесь, между запахом олифы и звоном колоколов, он впервые понял, что защищать слабых — это и есть настоящая вера. Слова отца он запомнит на всю жизнь.</p>
+      </div>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="section bio-section" id="service">
+      <div class="section-header">
+        <span class="sec-num">04</span>
+        <h2>РВВДКУ И СЛУЖБА</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="bio-text">
+        <p>В 2005 году Илья Кораблев окончил Рязанское гвардейское высшее воздушно-десантное командное училище (РВВДКУ). Командиры отмечали его уникальное сочетание качеств: снайперская меткость, физическая выносливость и абсолютное хладнокровие.</p>
+        <p>На распределении приехал «покупатель» из ГРУ. После разговора лейтенант Кораблев получил предписание в 3-ю отдельную гвардейскую бригаду специального назначения ГРУ.</p>
+        <p>К концу первого года службы Илья получил свой первый позывной — «Коршун». За цепкий взгляд и умение парить где-то высоко, наблюдая за всем сверху.</p>
+        <h3 class="sub-title">Первый порох</h3>
+        <p>Осенью 2006 года группу перебросили на Северный Кавказ. Первое боевое столкновение — через две недели. Илья впервые смотрел в прицел на живых людей. Руки не дрожали. Он вспомнил слова отца: «Защищать слабых — это и есть настоящая вера».</p>
+        <p class="radio">— Коршун, работай, цель по центру.</p>
+        <p>Выстрел. Боевик упал. Расстояние — двести семьдесят метров. Илья попал с первого раза.</p>
+        <h3 class="sub-title">Второй заход</h3>
+        <p>Через месяц группа попала в засаду. Илья пополз сто метров по открытой местности под пулями, вышел на фланг и снял пулемётное гнездо. Из восьми человек вернулось пятеро. В кармане, рядом с иконкой, лежал жетон погибшего радиста — Сереги «Чуваша».</p>
+      </div>
+    </section>
+
+    <!-- GEORGIA -->
+    <section class="section bio-section" id="georgia">
+      <div class="section-header">
+        <span class="sec-num">05</span>
+        <h2>ГРУЗИЯ. 2008</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="bio-text">
+        <p>В августе 2008 года группа была переброшена в Южную Осетию. Самое тяжёлое — Цхинвал. Илья работал с чердака пятиэтажки, прикрывая отход мирных жителей. Насчитал семнадцать целей.</p>
+        <p>Вечером его накрыло. Байкал протянул флягу: «Сегодня пей. Это приказ».</p>
+        <p class="prayer">— Господи, если я делаю что-то не так — прости. Но я не могу иначе.</p>
+        <p>За Цхинвал получил медаль «За отвагу». Но она уже не радовала. Он стал другим.</p>
+      </div>
+    </section>
+
+    <!-- DAGESTAN -->
+    <section class="section bio-section" id="dagestan">
+      <div class="section-header">
+        <span class="sec-num">06</span>
+        <h2>ДАГЕСТАН. 2009</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="bio-text">
+        <p>В 2009 году группу перебросили в Дагестан. Илья стал «охотником за головами». Самая памятная операция — ликвидация полевого командира «Абу-Бакара». Трое суток на склоне горы. Один выстрел.</p>
+        <p>Командир бригады лично пожал руку: «Ты, Илюха, уникум. Таких снайперов, как ты, по пальцам пересчитать».</p>
+      </div>
+    </section>
+
+    <!-- RETURN -->
+    <section class="section bio-section" id="return">
+      <div class="section-header">
+        <span class="sec-num">07</span>
+        <h2>НАКОНЕЦ ДОМОЙ</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="bio-text">
+        <p>В 2010 году контракт подошёл к концу. Больше пятидесяти подтверждённых ликвидаций. Два ордена, три медали. Главное — он выжил. Не сошёл с ума, не озверел, не потерял себя.</p>
+        <p>Вернулся в Сергиев Посад. Впервые за пять лет захотелось просто жить. Без прицела, без взрывов, без смерти за спиной.</p>
+        <p class="highlight-line">Он ещё не знал, что через шесть лет «Синяя Амбрелла» найдёт его и предложит новую войну. И он снова скажет «да». Потому что защищать слабых — это и есть его призвание.</p>
+      </div>
+    </section>
+
+    <!-- BSAA -->
+    <section class="section bsaa-section" id="bsaa">
+      <div class="section-header">
+        <span class="sec-num">08</span>
+        <h2>СИНЯЯ АМБРЕЛЛА // СИНЯЯ РОЗА</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="bsaa-grid">
+        <div class="bsaa-card">
+          <h3>Краткая сводка</h3>
+          <p>Снайпер-наблюдатель, бывший военнослужащий 3-й ОГБрСпН ГРУ. Участник боевых действий на Северном Кавказе и пятидневной войны в Южной Осетии. Имеет Орден Мужества и медаль «За отвагу».</p>
+          <p>После службы работал егерем. В 2016 году завербован BSAA. В группе «Синяя Роза» отвечает за дальнее прикрытие, наблюдение и ликвидацию ключевых целей.</p>
+        </div>
+        <div class="bsaa-card protocol">
+          <h3>Переподготовка<br><small>Декабрь 2016 — Июль 2017</small></h3>
+          <p class="proto-title">Курс подготовки: 8 месяцев</p>
+          <ul>
+            <li>Стрельба по B.O.W. — только в голову или конечности.</li>
+            <li>Работа в защитных костюмах часами (NBC protection).</li>
+            <li>Идентификация угроз — отличать заражённых от здоровых.</li>
+          </ul>
+          <div class="weak-strong">
+            <div>
+              <span class="ws-label weak">Слабые стороны</span>
+              <p>Эмоциональная вовлечённость при работе с детьми. В симуляциях медлил с выстрелом.</p>
+            </div>
+            <div>
+              <span class="ws-label strong">Сильные стороны</span>
+              <p>Снайперское мастерство • Физическая подготовка • Психологическая устойчивость • Преданность</p>
+            </div>
+          </div>
+          <p class="final-note">Экзамены сдал успешно. В июле 2017 приписан к группе «Синяя Роза».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIARY -->
+    <section class="section diary-section" id="diary">
+      <div class="section-header">
+        <span class="sec-num">09</span>
+        <h2>ЛИЧНЫЙ ДНЕВНИК</h2>
+        <div class="sec-line"></div>
+      </div>
+      <p class="section-intro">Тетрадь в твёрдой обложке, купленная ещё в Сергиевом Посаде. Почерк убористый, местами торопливый. Иногда между строк — капли чая или грязи. Некоторые страницы вырваны. Нажми на тетрадь, чтобы открыть.</p>
+
+      <div class="diary-trigger-wrap">
+        <button class="diary-trigger" id="openDiary" type="button" onclick="window.__openDiary&&window.__openDiary(event)">
+          <div class="notebook-cover">
+            <div class="notebook-spine"></div>
+            <div class="notebook-title">
+              <span class="nb-label">ЛИЧНЫЙ ДНЕВНИК</span>
+              <span class="nb-name">И. А. Кораблев</span>
+              <span class="nb-sub">«Коршун»</span>
+            </div>
+            <div class="notebook-badge">BSAA // НЕ ИЗЫМАТЬ</div>
+          </div>
+          <span class="diary-hint">нажми, чтобы открыть</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="quote">«Нет больше той любви, как если кто положит душу свою за друзей своих.»</p>
+      <p class="footer-meta">ДОСЬЕ // КОРШУН • BSAA BLUE UMBRELLA • НЕ ДЛЯ РАСПРОСТРАНЕНИЯ</p>
+      <a href="#top" class="back-top">↑ ВЕРНУТЬСЯ К НАЧАЛУ</a>
+    </footer>
+  </main>
+
+  <!-- DIARY MODAL / BOOK -->
+  <div class="diary-overlay" id="diaryOverlay">
+    <div class="diary-book" id="diaryBook">
+      <button class="diary-close" id="closeDiary" type="button" onclick="window.__closeDiary&&window.__closeDiary(event)" title="Закрыть">✕</button>
+      <button class="diary-nav prev" id="diaryPrev" type="button" onclick="window.__diaryPrev&&window.__diaryPrev(event)" aria-label="Предыдущая">‹</button>
+      <button class="diary-nav next" id="diaryNext" type="button" onclick="window.__diaryNext&&window.__diaryNext(event)" aria-label="Следующая">›</button>
+
+      <div class="book-pages" id="bookPages">
+        <!-- Page 0: Cover -->
+        <div class="book-page active" data-page="0">
+          <div class="page-inner cover-page">
+            <div class="cover-content">
+              <div class="cover-ornament">✦</div>
+              <h2>ЛИЧНЫЙ ДНЕВНИК</h2>
+              <p class="cover-name">Илья Андреевич Кораблев</p>
+              <p class="cover-callsign">позывной «Коршун»</p>
+              <div class="cover-line"></div>
+              <p class="cover-meta">Тетрадь в твёрдой обложке<br>куплена в Сергиевом Посаде</p>
+              <p class="cover-year">2017</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page 1: 15 марта -->
+        <div class="book-page" data-page="1">
+          <div class="page-inner text-page">
+            <div class="page-date">15 марта 2017 года. База «BSAA».</div>
+            <div class="page-body">
+              <p>Сегодня мне 29. Мать звонила утром, поздравляла. Голос дрожал, но старалась держаться. Сказала, что в Лавру ходила, свечку ставила за моё здравие. Отцу передала трубку — он, как всегда, помолчал, потом сказал: «Держись, сынок. Мы гордимся. Бог тебя храни».</p>
+              <p>Положил трубку и долго сидел, смотрел в стену. Гордятся они... А я сам собой горжусь? Тем, что стреляю лучше других? Тем, что убивал? Или тем, что теперь буду убивать не людей, а тварей?</p>
+              <p>Завтра первая серьёзная тренировка с имитаторами B.O.W. Говорят, страшно. Посмотрим. Я видал страшное. Но там люди были людьми. А тут...</p>
+              <p class="page-prayer">Складень на столе, лампадка теплится. Помолись за меня, Николай Чудотворец.</p>
+            </div>
+            <div class="page-num">1</div>
+          </div>
+        </div>
+
+        <!-- Page 2: 23 марта -->
+        <div class="book-page" data-page="2">
+          <div class="page-inner text-page">
+            <div class="page-date">23 марта 2017 года.</div>
+            <div class="page-body">
+              <p>Первая неделя тренировок позади. Имитаторы — это жёстко. Они, конечно, ненастоящие, роботы с резиновой кожей, но двигаются как живые. И главное — их нельзя убить с первого раза. Стреляешь в грудь — а они прут. Стреляешь в голову — падают.</p>
+              <p>Переучиваться тяжело. В ГРУ нас учили: два в грудь, один в голову. Здесь наоборот — сразу в голову. А если голова бронирована? Тогда конечности, чтобы обездвижить.</p>
+              <p>Инструктор американец Хаммер орёт: «Забудьте всё, чему вас учили в ваших армиях! Здесь нет правил! Только голова и конечности!»</p>
+              <p>Сегодня впервые работали в защитных костюмах. Час в полной герметизации — голова кругом. Хочется снять шлем, вдохнуть свежего воздуха, а нельзя. Говорят, в реальных условиях так часами сидеть придётся.</p>
+            </div>
+            <div class="page-num">2</div>
+          </div>
+        </div>
+
+        <!-- Page 3: 7 апреля -->
+        <div class="book-page" data-page="3">
+          <div class="page-inner text-page">
+            <div class="page-date">7 апреля 2017 года.</div>
+            <div class="page-body">
+              <p>Сегодня был тяжёлый день. Модуль «Идентификация угроз». Нам показывали фотографии и видео — настоящие, не учебные. Люди, превратившиеся в монстров. Дети с чёрными глазами и грибковыми наростами.</p>
+              <p>Я смотрел и не мог оторваться. Одна девочка, лет десяти, сидела в капсуле и улыбалась. А глаза пустые, мёртвые. Инструктор сказал: «Она уже не человек. Она носитель. Если её не остановить — зараза пойдёт дальше. Стрелять на поражение».</p>
+              <p>Выходил из класса — ноги не держали. В туалете вырвало.</p>
+              <p>Клэр потом подошла в столовой, спросила, как я. Сказала, что у неё самой тряслись руки, когда она такое впервые увидела. Она про Шерри рассказывала — девочку, которую спасла в Раккун-Сити.</p>
+              <p>Я спросил, как она справляется. Она улыбнулась: «Помню, зачем я это делаю». Я тоже буду помнить.</p>
+            </div>
+            <div class="page-num">3</div>
+          </div>
+        </div>
+
+        <!-- Page 4: 22 апреля + 15 мая -->
+        <div class="book-page" data-page="4">
+          <div class="page-inner text-page">
+            <div class="page-date">22 апреля 2017 года.</div>
+            <div class="page-body">
+              <p>Сегодня на полигоне отрабатывали взаимодействие в группе. Я снайпер, моя задача — лежать на точке, смотреть, корректировать. Товарищ сегодня спас мне задницу. Я зазевался, выбирая новую позицию, а имитатор уже заходил с фланга. Мороз снял его очередью. Потом подошёл и сказал: «Не спи, Коршун. Ты глаза, но ты ещё и мишень». Стыдно. Старый уже для таких ошибок.</p>
+              <div class="page-date mid">15 мая 2017 года.</div>
+              <p>Сегодня первая стрельба из АСВК. Винтовка — зверь. Вес под 15 килограммов, калибр 12.7 мм. Отдача будто лось копытом в плечо дал. Но если попадёшь — цель разрывает в клочья.</p>
+              <p>Инструктор, старый чех, сказал: «С такой винтовкой ты не просто убиваешь. Ты останавливаешь». Мне эта философия понравилась. Не убивать — останавливать. Даже если останавливаешь навсегда.</p>
+            </div>
+            <div class="page-num">4</div>
+          </div>
+        </div>
+
+        <!-- Page 5: 3 июня -->
+        <div class="book-page" data-page="5">
+          <div class="page-inner text-page">
+            <div class="page-date">3 июня 2017 года.</div>
+            <div class="page-body">
+              <p>Сегодня приснился Чуваш. Серега, радист, погиб в 2006-м в Дагестане. Стоит в полный рост, улыбается, говорит: «Че, Коршун, как ты там? Не скучаешь? Долго ещё прятаться будешь?»</p>
+              <p>Я проснулся в холодном поту. Долго не мог уснуть, сидел, смотрел на складень. Молился. За Чуваша, за Семёныча, за Молодого — за всех, кто не вернулся.</p>
+              <p>Здесь, в «Синей Амбрелле», я иногда думаю: а что бы они сказали, если бы увидели, чем я занимаюсь? Чуваш бы, наверное, пошутил: «Коршун, ты с ума сошёл — с грибами воевать?». А Семёныч, он серьёзный был, сказал бы: «Дело нужное. Раз взялся — делай хорошо».</p>
+              <p class="page-prayer">Стараюсь, Семёныч. Стараюсь.</p>
+              <p>Мало кто знает, но с детства я любил рисовать. Когда ещё в учебке ГРУ был, учили штурмовать здания. Чуваш сидел тогда на колене передо мной, ему гильза за шиворот залетела. Хохотали все, даже инструктора.</p>
+            </div>
+            <div class="page-num">5</div>
+          </div>
+        </div>
+
+        <!-- Page 6: Sketch Vermilion -->
+        <div class="book-page" data-page="6">
+          <div class="page-inner sketch-page">
+            <img src="sketch-vermilion.png" alt="Вармилион" class="sketch-img" />
+          </div>
+        </div>
+
+        <!-- Page 7: Sketch Oxide -->
+        <div class="book-page" data-page="7">
+          <div class="page-inner sketch-page">
+            <img src="sketch-oxide.png" alt="Рок Оксид Хоуран" class="sketch-img" />
+          </div>
+        </div>
+
+        <!-- Page 8: Sketch Rook -->
+        <div class="book-page" data-page="8">
+          <div class="page-inner sketch-page">
+            <img src="sketch-rook.png" alt="Элиас Рук Торн" class="sketch-img" />
+          </div>
+        </div>
+
+        <!-- Page 9: 8-9 июня + operation -->
+        <div class="book-page" data-page="9">
+          <div class="page-inner text-page">
+            <div class="page-date">8 июня 2017 года.</div>
+            <div class="page-body">
+              <p>Сегодня Клэр принесла фотографии. Настоящие, с места, где уже поработало «Соединение». Деревня в Восточной Европе, почти все жители заражены. Детей... про детей лучше не писать.</p>
+              <p>Смотрел и думал: а если бы это был Сергиев Посад? Если бы мои родители?</p>
+              <p>Потом спросил Клэр: «Как ты с этим живёшь?» Она ответила: «Я сплю, потому что знаю — я делаю всё, чтобы таких деревень было меньше. И ты будешь делать то же самое».</p>
+              <div class="page-date mid">9 июня 2017 года.</div>
+              <p>Часто вспоминаю, когда ещё был в ГРУ и мои первые боевые выходы. Если выбирать между той работой и нынешней — даже не знаю, что бы я выбрал. Сделал пару набросков из прошлого.</p>
+            </div>
+            <div class="page-num">9</div>
+          </div>
+        </div>
+
+        <!-- Page 10: Operation lab -->
+        <div class="book-page" data-page="10">
+          <div class="page-inner text-page">
+            <div class="page-date">Операция в лаборатории</div>
+            <div class="page-body">
+              <p>Был обычный брифинг. Нам рассказали про доктора Крейвена, которого нужно было арестовать. Всё пошло не по плану. Меня определили в группу «Чарли» к человеку с позывным «Оксид». Я сначала подумал — очередной высокомерный мужик, но слава Богу оказался неправ. Он как оказалось учёный, доктор, но боевая подготовка не хуже других.</p>
+              <p>Меня и Рука поставил связистами между группами «Альфа» и «Браво». Рук — хороший парень, мы с ним неплохо сработались. Мне всё больше нравится в отделении под командованием Рока.</p>
+              <p>Когда открылась дверь — оттуда к нам выбежал учёный, но не прошло и секунды, как какая-то тварь проткнула его тело насквозь. С тварью мы разобрались.</p>
+              <p>Потом по рации: «B.O.W. особого уровня, это ТИРАН!» Рост 2,5–3 метра. Если бы он схватил голову обычного человека одной рукой и сжал — голова бы лопнула.</p>
+            </div>
+            <div class="page-num">10</div>
+          </div>
+        </div>
+
+        <!-- Page 11: Operation cont -->
+        <div class="book-page" data-page="11">
+          <div class="page-inner text-page">
+            <div class="page-date">Операция в лаборатории (продолжение)</div>
+            <div class="page-body">
+              <p>Когда Рок сказал, что надо немедленно уходить из-за протокола «Немезида», мы направились к лифту. Но не успели — Тиран оказался рядом. Я чудом уклонился от удара и побежал. Из трубы брызнул газ — попал мне прямо в лицо. Тиран ударил. Влетев в стену, я потерял сознание. Привёл в чувство Рук.</p>
+              <p>Дальше мы выбрались и держали оборону. По приказу Оксида я всячески пытался вызвать группу «Альфа», но они редко отвечали. Половина нашей группы побежала вызволять товарищей.</p>
+              <p>В итоге у нас только один тяжело раненый. Крейвен сбежал.</p>
+              <p class="page-prayer">Вармилион — тот самый человек, про которого говорят «рыцарь в сияющих доспехах». Он был готов отдать жизнь за Лили и других товарищей. Тиран хоть и сильно приложил Вармилиона, но всё равно он остался жив. Когда он пришёл к нам, первое что спросил — самочувствие Лили. Он достойный мужчина.</p>
+            </div>
+            <div class="page-num">11</div>
+          </div>
+        </div>
+
+        <!-- Page 12: Sketch Lily -->
+        <div class="book-page" data-page="12">
+          <div class="page-inner sketch-page">
+            <img src="sketch-lily.png" alt="Лили Вальре" class="sketch-img" />
+          </div>
+        </div>
+
+        <!-- Page 13: Sketch Margaret -->
+        <div class="book-page" data-page="13">
+          <div class="page-inner sketch-page">
+            <img src="sketch-margaret.png" alt="Маргарет Вольф" class="sketch-img" />
+          </div>
+        </div>
+
+        <!-- Page 14: Sketch Lily cats -->
+        <div class="book-page" data-page="14">
+          <div class="page-inner sketch-page">
+            <img src="sketch-lily-cats.png" alt="Лили с котами" class="sketch-img" />
+          </div>
+        </div>
+
+        <!-- Page 15: End note -->
+        <div class="book-page" data-page="15">
+          <div class="page-inner text-page end-page">
+            <div class="page-body">
+              <p class="end-quote">«Нет больше той любви, как если кто положит душу свою за друзей своих.»</p>
+              <div class="cover-line"></div>
+              <p>Некоторые страницы вырваны.</p>
+              <p>Некоторые — ещё не написаны.</p>
+              <p class="page-prayer" style="margin-top: 2rem;">Защищать слабых — это и есть его призвание.<br>Это и есть его вера.</p>
+            </div>
+            <div class="page-num">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diary-progress">
+        <span id="pageIndicator">1 / 16</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
